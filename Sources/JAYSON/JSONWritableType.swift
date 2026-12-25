@@ -20,152 +20,152 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-import Foundation
+public import Foundation
 
 public struct JSONValueBox {
 
-  public let source: Any & Sendable
+    public let source: any Sendable
 
-  public init(_ object: NSNull) {
-    self.source = object
-  }
+    public init(_ object: NSNull) {
+        self.source = object
+    }
 
-  public init(_ object: String) {
-    self.source = object
-  }
+    public init(_ object: String) {
+        self.source = object
+    }
 
-  public init(_ object: NSNumber) {
-    self.source = object
-  }
+    public init(_ object: NSNumber) {
+        self.source = object
+    }
 
-  public init(_ object: Int) {
-    self.source = object
-  }
+    public init(_ object: Int) {
+        self.source = object
+    }
 
-  public init(_ object: Float) {
-    self.source = object
-  }
+    public init(_ object: Float) {
+        self.source = object
+    }
 
-  public init(_ object: Double) {
-    self.source = object
-  }
+    public init(_ object: Double) {
+        self.source = object
+    }
 
-  public init(_ object: Bool) {
-    self.source = object
-  }
+    public init(_ object: Bool) {
+        self.source = object
+    }
 }
 
 public protocol JSONWritableType {
 
-  var jsonValueBox: JSONValueBox { get }
+    var jsonValueBox: JSONValueBox { get }
 }
 
 extension NSNull: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension String: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension NSNumber: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension Int: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension Float: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension Double: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension Bool: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(self)
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(self)
+    }
 }
 
 extension Int8: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension Int16: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension Int32: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension Int64: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension UInt: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension UInt8: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension UInt16: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension UInt32: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 extension UInt64: JSONWritableType {
-  public var jsonValueBox: JSONValueBox {
-    return JSONValueBox(NSNumber(value: self))
-  }
+    public var jsonValueBox: JSONValueBox {
+        return JSONValueBox(NSNumber(value: self))
+    }
 }
 
 #if !os(Linux)
-#if os(macOS)
-  import AppKit
-  #else
-  import UIKit
-#endif
+    #if os(macOS)
+        import AppKit
+    #else
+        import UIKit
+    #endif
 
-  extension CGFloat: JSONWritableType {
-    public var jsonValueBox: JSONValueBox {
-      return JSONValueBox(self as NSNumber)
+    extension CGFloat: JSONWritableType {
+        public var jsonValueBox: JSONValueBox {
+            return JSONValueBox(self as NSNumber)
+        }
     }
-  }
 #endif

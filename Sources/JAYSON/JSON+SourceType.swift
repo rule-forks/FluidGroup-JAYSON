@@ -20,73 +20,84 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-import Foundation
+public import Foundation
 
 extension JSON {
 
-  public enum SourceType: CustomStringConvertible {
+    public enum SourceType: CustomStringConvertible {
 
-    case number(NSNumber)
-    case string(String)
-    case bool(Bool)
-    case array([Any])
-    case dictionary([String : Any])
-    case null
+        case number(NSNumber)
+        case string(String)
+        case bool(Bool)
+        case array([Any])
+        case dictionary([String: Any])
+        case null
 
-    public var description: String {
-      switch self {
-      case .number:
-        return "number"
-      case .string:
-        return "string"
-      case .bool:
-        return "bool"
-      case .array:
-        return "array"
-      case .dictionary:
-        return "dictionary"
-      case .null:
-        return "null"
-      }
+        public var description: String {
+            switch self {
+            case .number:
+                return "number"
+
+            case .string:
+                return "string"
+
+            case .bool:
+                return "bool"
+
+            case .array:
+                return "array"
+
+            case .dictionary:
+                return "dictionary"
+
+            case .null:
+                return "null"
+            }
+        }
     }
-  }
 
-  public var sourceType: SourceType {
-    switch source {
-    case let number as NSNumber:
-      if number.isBool {
-        return .bool(number.boolValue)
-      }
-      return .number(number)
-    case let s as String:
-      return .string(s)
-    case  _ as NSNull:
-      return .null
-    case let s as [Any]:
-      return .array(s)
-    case let s as [String : Any]:
-      return .dictionary(s)
-    default:
-      fatalError("What happen? Unsupported Type.")
+    public var sourceType: SourceType {
+        switch unsafe source {
+        case let number as NSNumber:
+            if number.isBool {
+                return .bool(number.boolValue)
+            }
+            return .number(number)
+
+        case let s as String:
+            return .string(s)
+
+        case _ as NSNull:
+            return .null
+
+        case let s as [Any]:
+            return .array(s)
+
+        case let s as [String: Any]:
+            return .dictionary(s)
+
+        default:
+            fatalError("What happen? Unsupported Type.")
+        }
     }
-  }
 
 }
 
 extension NSNumber {
 
-  fileprivate var isBool: Bool {
-    let objCType = String(cString: self.objCType)
-    if (compare(trueNumber) == ComparisonResult.orderedSame && objCType == trueObjCType)
-      || (compare(falseNumber) == ComparisonResult.orderedSame && objCType == falseObjCType){
-      return true
-    } else {
-      return false
+    fileprivate var isBool: Bool {
+        let objCType = unsafe String(cString: self.objCType)
+        guard
+            (compare(trueNumber) == ComparisonResult.orderedSame && objCType == trueObjCType)
+                || (compare(falseNumber) == ComparisonResult.orderedSame && objCType == falseObjCType)
+        else {
+            return false
+        }
+        return true
     }
-  }
 }
 
-fileprivate let trueNumber = NSNumber(value: true)
-fileprivate let falseNumber = NSNumber(value: false)
-fileprivate let trueObjCType = String(cString: trueNumber.objCType)
-fileprivate let falseObjCType = String(cString: falseNumber.objCType)
+private let trueNumber = NSNumber(value: true)
+private let falseNumber = NSNumber(value: false)
+private let trueObjCType = unsafe String(cString: trueNumber.objCType)
+private let falseObjCType = unsafe String(cString: falseNumber.objCType)

@@ -10,14 +10,14 @@ import Foundation
 
 extension JSON: Codable {
 
-  public func encode(to encoder: Swift.Encoder) throws {
-    var container = encoder.singleValueContainer()
-    try container.encode(data())
-  }
+    public func encode(to encoder: any Swift.Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(data())
+    }
 
-  public init(from decoder: Swift.Decoder) throws {
-    let data = try decoder.singleValueContainer().decode(Data.self)
-    try self = .init(data: data)
-  }
+    public init(from decoder: any Swift.Decoder) throws {
+        let data = try decoder.singleValueContainer().decode(Data.self)
+        try self = .init(data: data)
+    }
 
 }

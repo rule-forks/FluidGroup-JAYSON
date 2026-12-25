@@ -22,9 +22,9 @@
 
 public struct Decoder<T>: Sendable {
 
-  let decode: @Sendable (JSON) throws -> T
+    let decode: @Sendable (JSON) throws -> T
 
-  public init(_ s: @escaping @Sendable (JSON) throws -> T) {
-    self.decode = s
-  }
+    public init(_ s: @escaping @Sendable (JSON) throws -> T) {
+        self.decode = s
+    }
 }

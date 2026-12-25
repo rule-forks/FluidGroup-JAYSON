@@ -10,20 +10,20 @@ import Foundation
 
 extension JSON: CustomStringConvertible, CustomDebugStringConvertible {
 
-  public var description: String {
+    public var description: String {
 
-    let _data = try? data(options: .prettyPrinted)
+        let _data = try? data(options: .prettyPrinted)
 
-    return
-      [
-        "SourceType: \(sourceType.description)",
-        "Source:",
-        "\(_data.flatMap { String(data: $0, encoding: .utf8) } ?? "<empty>")",
-        ]
-        .joined(separator: "\n")
-  }
+        return
+            [
+                "SourceType: \(sourceType.description)",
+                "Source:",
+                "\(_data.flatMap { String(data: $0, encoding: .utf8) } ?? "<empty>")",
+            ]
+            .joined(separator: "\n")
+    }
 
-  public var debugDescription: String {
-    return description
-  }
+    public var debugDescription: String {
+        return description
+    }
 }
