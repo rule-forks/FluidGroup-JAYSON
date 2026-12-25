@@ -43,12 +43,23 @@ final class DribbbleImportTests: XCTestCase {
     }
   }
 
-  func testPerformance() {
+  // XCTMemoryMetric and XCTCPUMetric are Apple's alone: on Linux the same work is measured by time.
+  private func measureImport(_ work: () -> Void) {
+    #if canImport(ObjectiveC)
     if #available(iOS 13.0, *) {
       measure(metrics: [
         XCTMemoryMetric(),
         XCTCPUMetric(),
-      ]) {
+      ], block: work)
+    }
+    #else
+    measure(block: work)
+    #endif
+  }
+
+  func testPerformance() {
+    if #available(iOS 13.0, *) {
+      measureImport {
         do {
           let json = try JSON(data: data)
 
