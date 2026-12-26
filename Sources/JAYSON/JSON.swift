@@ -485,7 +485,11 @@ extension JSON {
             throw JSONError.invalidJSONObject
         }
         do {
-            return try unsafe JSONSerialization.data(withJSONObject: source, options: options)
+            #if canImport(Darwin)
+                return try unsafe JSONSerialization.data(withJSONObject: source, options: options)
+            #else
+                return try unsafe IETF.RFC.`8259`.Value.data(foundation: source, options: options)
+            #endif
         } catch {
             throw JSONError.decodeError(json: self, decodeError: error)
         }
