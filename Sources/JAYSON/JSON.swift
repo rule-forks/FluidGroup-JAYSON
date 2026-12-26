@@ -463,7 +463,7 @@ extension JSON {
         let source: Any
         do {
             source =
-                try IETF.RFC.`8259`.Value(utf8: data)?.foundation
+                try IETF.RFC.`8259`.Value(text: data)?.foundation
                 ?? JSONSerialization.jsonObject(with: data, options: .allowFragments)
         } catch {
             let json = JSON(source: NSNull(), breadcrumb: nil, environment: environment)
