@@ -10,9 +10,8 @@ Code that is written against JAYSON builds against this one when its manifest ch
 
 | JAYSON's name | What gives it here |
 |---|---|
-| Reading text: `JSON(data:)` and `JSON(jsonString:)` | [ietf-rfc-8259](https://github.com/rule-codes/ietf-rfc-8259), rule.codes' reader of JSON text, whose values become the objects Foundation makes of the same text |
-| On Apple platforms, a text that Foundation reads by a choice of its own, and every error | Foundation's `JSONSerialization`, see the `fallback` lines below |
-| Writing text: `data(options:)` | On Linux, rule.codes' writer, which writes the octets and errors of Linux Foundation; on Apple platforms, Foundation's `JSONSerialization`. Its options are part of the API |
+| Reading text: `JSON(data:)` and `JSON(jsonString:)` | [ietf-rfc-8259](https://github.com/rule-codes/ietf-rfc-8259), rule.codes' reader of JSON text, which gives the objects and errors Foundation gives for the same text |
+| Writing text: `data(options:)` | rule.codes' writer, which writes the octets Foundation writes. Its options are part of the API |
 | `JSON` with its subscripts, typed values, breadcrumbs, environment and `Codable` | JAYSON's code: it holds Foundation objects |
 
 ```swift
@@ -49,9 +48,6 @@ No rule.codes package depends on this one.
 ## What differs from JAYSON 3.3.0
 
 - input `a document that is null` on Linux: two values read from the text `null` are equal, and JAYSON 3.3.0 gives them unequal hashes, so a `Set` of the two holds one or both, by the hash seed of the process. Here their hashes are equal and a `Set` holds one, as `Hashable` asks.
-- fallback `JAYSON.JSON.init(data:)`: on Apple platforms, a number of 17 characters or more, or a name given twice in one object, which Foundation reads by choices of its own, rule-codes/ietf-rfc-8259#1
-- fallback `JAYSON.JSON.init(jsonString:)`: on Apple platforms, a text beyond RFC 8259, and every refused text, whose error Foundation gives, rule-codes/ietf-rfc-8259#1
-- fallback `JAYSON.JSON.data(options:)`: on Apple platforms, every value written, with Foundation's writing options and layout, rule-codes/ietf-rfc-8259#1
 
 ## License
 

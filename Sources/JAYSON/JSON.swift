@@ -466,13 +466,7 @@ extension JSON {
     ) throws(JSONError) -> Any {
         let source: Any
         do {
-            #if canImport(Darwin)
-                source =
-                    try IETF.RFC.`8259`.Value(text: data)?.foundation
-                    ?? JSONSerialization.jsonObject(with: data, options: .allowFragments)
-            #else
-                source = try IETF.RFC.`8259`.Value.foundation(text: data, options: .allowFragments)
-            #endif
+            source = try IETF.RFC.`8259`.Value.foundation(text: data, options: .allowFragments)
         } catch {
             let json = JSON(source: NSNull(), breadcrumb: nil, environment: environment)
             throw JSONError.decodeError(json: json, decodeError: error)
@@ -485,11 +479,7 @@ extension JSON {
             throw JSONError.invalidJSONObject
         }
         do {
-            #if canImport(Darwin)
-                return try unsafe JSONSerialization.data(withJSONObject: source, options: options)
-            #else
-                return try unsafe IETF.RFC.`8259`.Value.data(foundation: source, options: options)
-            #endif
+            return try unsafe IETF.RFC.`8259`.Value.data(foundation: source, options: options)
         } catch {
             throw JSONError.decodeError(json: self, decodeError: error)
         }
