@@ -52,7 +52,8 @@ enum Reading {
     static func compare(_ data: Data) throws -> String {
         let first = try JSON(data: data)
         let second = try JSON(data: data)
-        return "\(first == second) \(Set([first, second]).count)"
+        // Not the count of a `Set` of the two: with unequal hashes it is 1 or 2 by the process's hash seed.
+        return "\(first == second) \(first.hashValue == second.hashValue)"
     }
 
     static func scalars(_ text: String) -> String {

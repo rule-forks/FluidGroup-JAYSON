@@ -48,8 +48,7 @@ No rule.codes package depends on this one.
 
 ## What differs from JAYSON 3.3.0
 
-- compile `Tests/JAYSONTests/DribbbleImportTests.swift` on Linux: JAYSON 3.3.0's own test file takes `XCTMemoryMetric` and `XCTCPUMetric`, which Linux does not have
-- input `a document that is null` on Linux: two values read from the text `null` are equal, and JAYSON 3.3.0 gives them unequal hashes, so a `Set` holds both. Here a `Set` holds one, as `Hashable` asks.
+- input `a document that is null` on Linux: two values read from the text `null` are equal, and JAYSON 3.3.0 gives them unequal hashes, so a `Set` of the two holds one or both, by the hash seed of the process. Here their hashes are equal and a `Set` holds one, as `Hashable` asks.
 - fallback `JAYSON.JSON.init(data:)`: a number of 17 characters or more, or a name given twice in one object, which Foundation reads by choices of its own, rule-codes/ietf-rfc-8259#1
 - fallback `JAYSON.JSON.init(jsonString:)`: a text beyond RFC 8259, and every refused text, whose error Foundation gives, rule-codes/ietf-rfc-8259#1
 

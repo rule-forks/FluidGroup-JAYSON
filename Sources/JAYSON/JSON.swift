@@ -451,7 +451,11 @@ extension JSON {
     }
 
     public func hash(into hasher: inout Hasher) {
-        unsafe hasher.combine(self.source as? NSObject)
+        if unsafe source is NSNull {
+            hasher.combine(0)
+        } else {
+            unsafe hasher.combine(self.source as? NSObject)
+        }
     }
 
     public static let null = JSON()
