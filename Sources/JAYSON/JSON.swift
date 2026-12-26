@@ -466,9 +466,13 @@ extension JSON {
     ) throws(JSONError) -> Any {
         let source: Any
         do {
-            source =
-                try IETF.RFC.`8259`.Value(text: data)?.foundation
-                ?? JSONSerialization.jsonObject(with: data, options: .allowFragments)
+            #if canImport(Darwin)
+                source =
+                    try IETF.RFC.`8259`.Value(text: data)?.foundation
+                    ?? JSONSerialization.jsonObject(with: data, options: .allowFragments)
+            #else
+                source = try IETF.RFC.`8259`.Value.foundation(text: data, options: .allowFragments)
+            #endif
         } catch {
             let json = JSON(source: NSNull(), breadcrumb: nil, environment: environment)
             throw JSONError.decodeError(json: json, decodeError: error)
