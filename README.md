@@ -1,8 +1,8 @@
 # FluidGroup-JAYSON
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [FluidGroup/JAYSON](https://github.com/FluidGroup/JAYSON) 3.3.0: its API over rule.codes' packages. Not affiliated with FluidGroup.
 
-A fork of `FluidGroup/JAYSON`. Not affiliated with `FluidGroup`.
+The original is the work of FluidGroup, under the MIT licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-MIT`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of [JAYSON](https://github.com/FluidGroup/JAYSON) 3.3.0, over rule.codes.
 
@@ -49,6 +49,11 @@ No rule.codes package depends on this one.
 
 - input `a document that is null` on Linux: two values read from the text `null` are equal, and JAYSON 3.3.0 gives them unequal hashes, so a `Set` of the two holds one or both, by the hash seed of the process. Here their hashes are equal and a `Set` holds one, as `Hashable` asks.
 
+## Notice
+
+The names, tests and code of JAYSON are muukii's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the upstream keeps its header.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, tests and code of JAYSON are muukii's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the upstream keeps its header.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the MIT licence (`LICENSE-MIT`).
